@@ -15,8 +15,9 @@ _console: Optional["Console"] = None
 
 try:
     _IMPORT_CWD = os.path.abspath(os.getcwd())
-except FileNotFoundError:
-    # Can happen if the cwd has been deleted
+except OSError:
+    # Can happen if the cwd has been deleted, or if the current working
+    # directory cannot be accessed (e.g. PermissionError on macOS)
     _IMPORT_CWD = ""
 
 
